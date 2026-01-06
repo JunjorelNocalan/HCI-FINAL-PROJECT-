@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products - TRIMIX Butuan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- IMPORTANT -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">⚡ TRIMIX Butuan</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a class="active" href="product.html">Product</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-icons">
+    <i class="fas fa-shopping-cart" id="cartIcon">
+      <span id="cartCount">0</span>
+    </i>
+  </div>
+</header>
+
+<section class="products">
+  <div class="product-card"
+       onclick="openProduct(
+         'Electric Guitar',
+         'Pictures/guitar1.webp',
+         'Solid body, maple neck, 6 strings',
+         '₱8,500'
+       )">
+    <img src="Pictures/guitar1.webp">
+    <h5>Guitars</h5>
+  </div>
+
+  <div class="product-card"
+       onclick="openProduct(
+         'Microphone',
+         'Pictures/mic2.avif',
+         'Dynamic mic, cardioid pattern',
+         '₱2,300'
+       )">
+    <img src="Pictures/mic2.avif">
+    <h5>Microphones</h5>
+  </div>
+
+  <div class="product-card"
+       onclick="openProduct(
+         'Headphones',
+         'Pictures/hp1.jpg',
+         'Over-ear, noise isolation',
+         '₱3,200'
+       )">
+    <img src="Pictures/hp1.jpg">
+    <h5>Headphones</h5>
+  </div>
+
+  <div class="product-card"
+       onclick="openProduct(
+         'Speakers',
+         'Pictures/sony2.jpg',
+         '2.1 channel, deep bass',
+         '₱6,800'
+       )">
+    <img src="Pictures/sony2.jpg">
+    <h5>Speakers</h5>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <img id="modalImg">
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc"></p>
+    <h3 id="modalPrice"></h3>
+
+    <div class="modal-buttons">
+      <button class="buy-btn" onclick="buyProduct()">Buy Now</button>
+      <button class="add-cart-btn" onclick="addToCart()">Add to Cart</button>
+      <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART OVERLAY -->
+<div id="cartOverlay" class="cart-overlay">
+  <div class="cart-content">
+    <span class="close-cart" onclick="toggleCartOverlay()">&times;</span>
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <h3 id="cartTotal"></h3>
+    <button class="buy-btn" onclick="checkoutCart()">Proceed to Checkout</button>
+    <button class="cancel-btn" onclick="clearCart()">Clear Cart</button>
+  </div>
+</div>
+
+<footer>© 2025 TRIMIX Butuan</footer>
+
+</body>
+</html>

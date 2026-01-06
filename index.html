@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIMIX Butuan - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo">⚡ TRIMIX Butuan</div>
+    <nav class="nav-container">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="product.html">Product</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-icons">
+      <i class="fa fa-search"></i>
+      <i class="fa fa-shopping-cart"></i>
+      <i class="fa fa-user"></i>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Choose Your Latest <span>Electronics</span> Products</h1>
+      <p>Your music never stops — and neither do we. Whether you need the latest gear or a quick repair, we’ve got your back.</p>
+      <button class="btn" onclick="window.location.href='shop.html'">Explore more</button>
+    </div>
+    <div class="hero-img">
+      <img src="Pictures/all.avif" alt="Electronics products" />
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-box"><i class="fa fa-truck"></i><h4>Free Shipping</h4><p>Free Shipping on All Orders</p></div>
+    <div class="feature-box"><i class="fa fa-headset"></i><h4>Support 24/7</h4><p>Support 24 hours a day</p></div>
+    <div class="feature-box"><i class="fa fa-undo"></i><h4>Money return</h4><p>Back guarantee under 5 days</p></div>
+    <div class="feature-box"><i class="fa fa-tags"></i><h4>Order Discount</h4><p>On every order over $150</p></div>
+  </section>
+
+  <footer>
+    <p>© 2025 TRIMIX Butuan. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const path = window.location.pathname.split("/").pop();
+    const navLinks = document.querySelectorAll(".nav-links a");
+    navLinks.forEach(link => {
+      if (link.getAttribute("href") === path) {
+        link.classList.add("active");
+      }
+    });
+  </script>
+</body>
+</html>
